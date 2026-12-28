@@ -104,10 +104,20 @@ torture: build/worker
 	$(PY) torture/driver.py run --bin build/worker --cycles $(N) --jobs $(JOBS) --name torture-$(N) \
 	  $(SEEDARG) --out docs/results/torture.json
 
+# Which removed syncs does a real kernel with ext4 notice? See docs/durability.md.
+build/vm-mutant-%: torture/worker.c torture/sched.c $(SRC) $(HDR)
+	$(CC) $(CFLAGS) -Wno-unused -static -DCP_MUTANT=$* torture/worker.c $(SRC) -o $@
+
+vm-mutant-%: build/worker build/vm-mutant-%
+	torture/vm/build_image.sh build/vm-mutant-$* initrd-$*.gz
+	-$(PY) torture/vm/kill_loop.py --cycles $(or $(VMN),40) --jobs $(JOBS) --initrd data/vm/initrd-$*.gz \
+	  --name vm-mutant-$* --fresh --out docs/results/vm-mutant-$*.json
+
 mutants:
 	$(PY) torture/mutants.py --out docs/results/mutants.json
 
 vm-torture: build/worker build/worker-static
+	torture/vm/build_image.sh
 	$(PY) torture/vm/kill_loop.py --cycles $(N) --jobs $(JOBS) $(SEEDARG) --out docs/results/vm.json
 
 replay-check: build/worker build/mutant-1

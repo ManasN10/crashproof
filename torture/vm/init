@@ -1,0 +1,14 @@
+#!/bin/busybox sh
+B=/bin/busybox
+$B mount -t devtmpfs dev /dev
+$B mount -t proc proc /proc
+$B mount -t sysfs sys /sys
+$B mount -t ext4 /dev/vda /disk || echo "no disk" >/dev/hvc0
+# The plan is a raw disk: its length in bytes, a newline, then the plan.
+SIZE=$($B head -n 1 /dev/vdb)
+ARGS=$($B head -n 2 /dev/vdb | $B tail -n 1)
+$B tail -c +4097 /dev/vdb | $B head -c "$SIZE" >/plan/plan
+echo go >/dev/vport0p1
+/bin/worker run /disk/db /plan/plan - $ARGS --port /dev/vport0p1 2>/dev/ttyS0
+echo "exit $?" >/dev/vport0p1
+$B sleep 1000
