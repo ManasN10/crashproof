@@ -52,6 +52,6 @@ Those writes would be dropped without a report.
 | Killing a virtual machine | The guest's memory, and new disk blocks it had not flushed | A drive that loses its own cache |
 
 **ext4 hides missing folder syncs.** Syncing a file on ext4 also commits the journal, and the journal
-holds the pending name changes. In virtual machines, builds without syncs 2, 4 or 6 lost nothing
-(`docs/results/vm-mutant-*.json`). Those syncs still matter, because POSIX doesn't promise what ext4
+holds the pending name changes. In virtual machines, builds without sync 2, 4 or 6 lost nothing in
+40 kills each (`docs/results/vm-mutant-*.json`). Those syncs still matter, because POSIX doesn't promise what ext4
 does. Only the model in `dirstate.py` shows what they are for.
