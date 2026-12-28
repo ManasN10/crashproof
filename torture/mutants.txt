@@ -1,0 +1,12 @@
+# id  name             what the build leaves out or does wrong
+1     wal-data         no sync of log records before confirming
+2     wal-dir          no folder sync after creating a log
+3     sst-data         no sync of a sorted file's contents
+4     sst-dir          no folder sync after creating sorted files
+5     manifest-data    no sync of the new manifest before the rename
+6     manifest-dir     no folder sync after the rename
+7     parent-dir       no sync of the folder that holds the database
+101   ack-early        confirms before the log is synced
+102   delete-early     deletes the old log before the manifest is replaced
+103   batch-split      logs a batch as separate records
+104   no-checksum      accepts log records without checking them

@@ -1,0 +1,116 @@
+{
+ "limit": 1000,
+ "first_seed": 1,
+ "mutants": [
+  {
+   "id": 1,
+   "name": "wal-data",
+   "what": "no sync of log records before confirming",
+   "caught": true,
+   "cycles": 1,
+   "seed": 2,
+   "rule": 1,
+   "message": "b'k00002': confirmed write 0 is gone"
+  },
+  {
+   "id": 2,
+   "name": "wal-dir",
+   "what": "no folder sync after creating a log",
+   "caught": true,
+   "cycles": 1,
+   "seed": 4,
+   "rule": 1,
+   "message": "b'k00007': confirmed write 106 is gone"
+  },
+  {
+   "id": 3,
+   "name": "sst-data",
+   "what": "no sync of a sorted file's contents",
+   "caught": true,
+   "cycles": 1,
+   "seed": 3,
+   "rule": 1,
+   "message": "reopening failed with code 10: open: the data on disk is corrupt"
+  },
+  {
+   "id": 4,
+   "name": "sst-dir",
+   "what": "no folder sync after creating sorted files",
+   "caught": true,
+   "cycles": 12,
+   "seed": 15,
+   "rule": 1,
+   "message": "reopening failed with code 10: open: the data on disk is corrupt"
+  },
+  {
+   "id": 5,
+   "name": "manifest-data",
+   "what": "no sync of the new manifest before the rename",
+   "caught": true,
+   "cycles": 1,
+   "seed": 1,
+   "rule": 1,
+   "message": "reopening failed with code 10: open: the data on disk is corrupt"
+  },
+  {
+   "id": 6,
+   "name": "manifest-dir",
+   "what": "no folder sync after the rename",
+   "caught": true,
+   "cycles": 55,
+   "seed": 51,
+   "rule": 1,
+   "message": "reopening failed with code 10: open: the data on disk is corrupt"
+  },
+  {
+   "id": 7,
+   "name": "parent-dir",
+   "what": "no sync of the folder that holds the database",
+   "caught": true,
+   "cycles": 1,
+   "seed": 4,
+   "rule": 1,
+   "message": "b'k00007': confirmed write 106 is gone"
+  },
+  {
+   "id": 101,
+   "name": "ack-early",
+   "what": "confirms before the log is synced",
+   "caught": true,
+   "cycles": 1,
+   "seed": 2,
+   "rule": 1,
+   "message": "b'k00002': confirmed write 0 is gone"
+  },
+  {
+   "id": 102,
+   "name": "delete-early",
+   "what": "deletes the old log before the manifest is replaced",
+   "caught": true,
+   "cycles": 92,
+   "seed": 91,
+   "rule": 1,
+   "message": "b'k00000': confirmed write 46 is gone"
+  },
+  {
+   "id": 103,
+   "name": "batch-split",
+   "what": "logs a batch as separate records",
+   "caught": true,
+   "cycles": 18,
+   "seed": 21,
+   "rule": 2,
+   "message": "batch 2 was applied in part"
+  },
+  {
+   "id": 104,
+   "name": "no-checksum",
+   "what": "accepts log records without checking them",
+   "caught": true,
+   "cycles": 18,
+   "seed": 21,
+   "rule": 1,
+   "message": "reopening failed with code 10: open: the data on disk is corrupt"
+  }
+ ]
+}

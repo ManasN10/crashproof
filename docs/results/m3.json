@@ -1,0 +1,17 @@
+{
+ "name": "m3",
+ "first_seed": 20000,
+ "cycles_wanted": 1000,
+ "cycles_done": 1000,
+ "failed": 0,
+ "harness_errors": 0,
+ "cuts": 5388,
+ "killed": 1047,
+ "torn": 116,
+ "confirmed": 87373,
+ "in_flight": 1874,
+ "names_pending": 9541,
+ "names_lost": 5760,
+ "with_several_writers": 621,
+ "real_threads": false
+}

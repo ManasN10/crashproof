@@ -1,0 +1,27 @@
+[
+ {
+  "build": "correct",
+  "cycles": 500,
+  "cycles_that_lost_data": 0
+ },
+ {
+  "build": "no data sync",
+  "cycles": 100,
+  "cycles_that_lost_data": 78
+ },
+ {
+  "build": "no folder sync",
+  "cycles": 100,
+  "cycles_that_lost_data": 66
+ },
+ {
+  "build": "no sync before rename",
+  "cycles": 100,
+  "cycles_that_lost_data": 90
+ },
+ {
+  "build": "no parent folder sync",
+  "cycles": 100,
+  "cycles_that_lost_data": 50
+ }
+]
