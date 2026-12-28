@@ -83,6 +83,14 @@ class Machine:
             time.sleep(0.002)
         raise HarnessError("LazyFS did not mount")
 
+    def died(self):
+        """Did a torn write end LazyFS? Its exit can come just after the store sees the error."""
+        try:
+            self.proc.wait(2)
+            return True
+        except subprocess.TimeoutExpired:
+            return False
+
     def write_back(self):
         """The kernel happened to write everything out just before the cut."""
         if self.proc.poll() is not None:
@@ -198,7 +206,7 @@ def run_cycle(binary, seed, base, toy=False, free=False, verbose=False):
             points, trace, times = 0, 0, [(0, 0)] * len(r["txns"])
             if os.path.exists(state) and os.path.getsize(state) >= 32 + 16 * len(times):
                 points, trace, times = read_state(state, len(times))
-            torn_hit = bool(r["torn"]) and m.proc.poll() is not None
+            torn_hit = bool(r["torn"]) and code not in (0, -signal.SIGKILL) and m.died()
             if code not in (0, -signal.SIGKILL) and not torn_hit:
                 fail(0, f"the store stopped with code {code}: {err}")
                 break
@@ -221,7 +229,7 @@ def run_cycle(binary, seed, base, toy=False, free=False, verbose=False):
                 cut(r, 1)
                 m.boot()
             code, err = read_back()
-            if code and m.proc.poll() is not None:
+            if code and r["torn"] and m.died():
                 # A tear armed for this round hit a file that recovery wrote.
                 say("  a torn write cut the power during recovery")
                 out["torn"] += 1
