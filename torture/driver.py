@@ -11,6 +11,7 @@ interrupted run continues where it stopped.
 """
 
 import argparse
+import glob
 import json
 import multiprocessing
 import os
@@ -66,7 +67,8 @@ class Machine:
         env = dict(os.environ, LD_LIBRARY_PATH=f"{LAZYFS}/libs/libpcache/build")
         before = os.stat(self.mnt).st_dev
         self.proc = subprocess.Popen(
-            [f"{LAZYFS}/lazyfs/build/lazyfs", self.mnt, "--config-path", conf,
+            ["setpriv", "--pdeathsig", "KILL",
+             f"{LAZYFS}/lazyfs/build/lazyfs", self.mnt, "--config-path", conf,
              "-o", "modules=subdir", "-o", f"subdir={self.root}", "-s", "-f"],
             env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL)
@@ -261,6 +263,13 @@ def pool_task(job):
         return {"seed": seed, "ok": False, "rule": "harness", "message": f"{type(e).__name__}: {e}"}
 
 
+def clean_up():
+    """Remove mounts left by workers that were stopped in the middle of a cycle."""
+    for base in glob.glob(os.path.join(SCRATCH, f"cp-{os.getpid()}-*")):
+        subprocess.run(["fusermount3", "-u", "-z", os.path.join(base, "mnt")], capture_output=True)
+        shutil.rmtree(base, ignore_errors=True)
+
+
 def cmd_run(a):
     """Exit 0 if every cycle passed, 1 if any rule broke, 3 if the harness failed."""
     folder = os.path.join(REPO, "data", "runs")
@@ -309,6 +318,7 @@ def cmd_run(a):
             if stop and time.time() > stop:
                 pool.terminate()
                 break
+    clean_up()
     rows = list(done.values())
     harness = sum(1 for r in failures if r["rule"] == "harness")
     total = {k: sum(r.get(k, 0) for r in rows) for k in

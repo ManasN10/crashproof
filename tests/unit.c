@@ -13,6 +13,7 @@
 #include "crashproof.h"
 #include "io.h"
 #include "manifest.h"
+#include "sync.h"
 #include "wal.h"
 
 #define CHECK(x)                                                            \
@@ -180,6 +181,30 @@ static void test_memtable(void) {
     mem_unref(m);
 }
 
+static void *insert_before(void *arg) {
+    char k[16];
+    for (int i = 0; i < 20000; i++) {
+        snprintf(k, sizeof k, "a%05d", i);
+        entry e = {S(k), S(""), (uint64_t)i + 2, REC_PUT};
+        mem_add(arg, &e);
+    }
+    return NULL;
+}
+
+/* A key must stay visible while others are added right in front of it. */
+static void test_memtable_race(void) {
+    for (int round = 0; round < (quick ? 1 : 20); round++) {
+        memtable *m = mem_new();
+        entry e = {S("b"), S("here"), 1, REC_PUT}, got;
+        mem_add(m, &e);
+        cp_thread t;
+        CHECK(!cp_thread_start(&t, insert_before, m));
+        while (mem_count(m) < 20000) CHECK(mem_get(m, S("b"), 1, &got));
+        cp_thread_join(t);
+        mem_unref(m);
+    }
+}
+
 static void test_bloom(void) {
     enum { COUNT = 10000 };
     uint64_t *h = malloc(COUNT * sizeof *h);
@@ -340,6 +365,7 @@ static int try_open(const char *dir, int keys) {
     }
     int status;
     CHECK(waitpid(pid, &status, 0) == pid && WIFEXITED(status));
+    CHECK(WEXITSTATUS(status) <= 2);
     return WEXITSTATUS(status);
 }
 
@@ -554,6 +580,7 @@ int main(int argc, char **argv) {
         RUN(test_disk_full());
         RUN(test_fail_everywhere());
     }
+    RUN(test_memtable_race());
     RUN(test_model(false));
     RUN(test_threads(true));
     RUN(test_threads(false));

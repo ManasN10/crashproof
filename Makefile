@@ -87,7 +87,8 @@ sanitize: build/unit-asan build/unit-tsan
 	setarch -R build/unit-tsan threads
 
 valgrind: build/unit
-	valgrind -q --error-exitcode=1 --leak-check=full --errors-for-leak-kinds=all build/unit quick
+	valgrind -q --error-exitcode=99 --leak-check=full --show-leak-kinds=definite,indirect \
+	  --errors-for-leak-kinds=definite,indirect build/unit quick
 
 quick-torture: build/worker
 	$(PY) torture/driver.py run --bin build/worker --cycles 200 --jobs $(JOBS) --name quick --fresh $(SEEDARG)

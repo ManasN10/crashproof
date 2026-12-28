@@ -79,13 +79,15 @@ static bool before(const entry *a, slice key, uint64_t seq) {
     return c < 0 || (c == 0 && a->seq > seq);
 }
 
+/* The first node not before (key, seq). It must be the very node the walk
+ * stopped at: loading the link again could return a node added since then. */
 static mem_node *find(const memtable *m, slice key, uint64_t seq, mem_node **prev) {
-    mem_node *n = m->head;
+    mem_node *n = m->head, *x = NULL;
     for (int level = MAX_HEIGHT - 1; level >= 0; level--) {
-        for (mem_node *x; (x = after(n, level)) && before(&x->e, key, seq);) n = x;
+        while ((x = after(n, level)) && before(&x->e, key, seq)) n = x;
         if (prev) prev[level] = n;
     }
-    return after(n, 0);
+    return x;
 }
 
 void mem_add(memtable *m, const entry *e) {
