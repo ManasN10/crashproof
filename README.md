@@ -5,6 +5,9 @@ over a stated number of crashes, yes. This is a key-value store in C, and a harn
 power thousands of times and checks every confirmed write.
 
 <!-- numbers:top -->
+- **0 confirmed writes lost in 10,000 crash cycles.** They cut the power 54,995 times and checked 862,952 confirmed writes.
+- **0 lost in 500 kills of a whole virtual machine**, with 158,442 confirmed writes.
+- **7 of 7 removed syncs caught**, each within 65 cycles, so the harness does find lost writes.
 <!-- end -->
 
 The promise: once a write is confirmed, it survives a crash of the process, the kernel or the power,
@@ -36,6 +39,11 @@ repeats one cycle with a full trace. `build/cpdb` is a command-line tool for the
 ## How sure is this?
 
 <!-- numbers:runs -->
+| Run | Cycles | Cycles that broke a rule | First seed |
+|---|---|---|---|
+| LazyFS, seeded threads | 10,000 | 0 | 966349323476 |
+| LazyFS, real threads and timers | 2,000 | 0 | 100000 |
+| Virtual machine kills | 500 | 0 | 1 |
 <!-- end -->
 
 Each cycle runs writers, kills them at a chosen disk call, throws away what was never synced, reopens
@@ -57,12 +65,23 @@ group of the log looks the same as a torn write. Details are in [docs/durability
 Writes per second, 1,000-byte values, median of three runs:
 
 <!-- numbers:bench -->
+| Writers | One sync each | Group commit | No sync (not safe) |
+|---|---|---|---|
+| 1 | 10,388 | 9,746 | 176,537 |
+| 8 | 7,959 | 20,422 | 86,021 |
+| 32 | 7,653 | 42,493 | 87,816 |
 <!-- end -->
 
 With one writer there is nobody to share a sync with, so group commit can't help. These ran in a cloud
 machine, whose virtual disk may flush faster than a real drive.
 
 <!-- numbers:mixes -->
+| YCSB mix, 8 clients | Operations per second |
+|---|---|
+| A: half reads, half updates | 45,908 |
+| B: 95% reads | 377,933 |
+| C: reads only | 1,303,388 |
+| F: read, half then written back | 42,770 |
 <!-- end -->
 
 ## What went wrong

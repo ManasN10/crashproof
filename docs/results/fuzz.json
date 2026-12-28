@@ -1,17 +1,17 @@
 {
  "wal": {
-  "seconds": 2400,
-  "inputs": 253015389,
+  "seconds": 3600,
+  "inputs": 433616188,
   "problems": 0
  },
  "manifest": {
-  "seconds": 2400,
-  "inputs": 292205190,
+  "seconds": 3600,
+  "inputs": 441833193,
   "problems": 0
  },
  "sstable": {
-  "seconds": 2400,
-  "inputs": 54931756,
+  "seconds": 3600,
+  "inputs": 85313527,
   "problems": 0
  }
 }

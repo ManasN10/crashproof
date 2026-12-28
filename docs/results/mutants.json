@@ -37,7 +37,7 @@
    "name": "sst-dir",
    "what": "no folder sync after creating sorted files",
    "caught": true,
-   "cycles": 12,
+   "cycles": 13,
    "seed": 15,
    "rule": 1,
    "message": "reopening failed with code 10: open: the data on disk is corrupt"
@@ -57,10 +57,10 @@
    "name": "manifest-dir",
    "what": "no folder sync after the rename",
    "caught": true,
-   "cycles": 55,
-   "seed": 51,
-   "rule": 1,
-   "message": "reopening failed with code 10: open: the data on disk is corrupt"
+   "cycles": 65,
+   "seed": 65,
+   "rule": 0,
+   "message": "the store stopped with code 10: open: the data on disk is corrupt"
   },
   {
    "id": 7,
@@ -107,7 +107,7 @@
    "name": "no-checksum",
    "what": "accepts log records without checking them",
    "caught": true,
-   "cycles": 18,
+   "cycles": 40,
    "seed": 21,
    "rule": 1,
    "message": "reopening failed with code 10: open: the data on disk is corrupt"

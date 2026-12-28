@@ -1,0 +1,17 @@
+{
+ "name": "free",
+ "first_seed": 100000,
+ "cycles_wanted": 2000,
+ "cycles_done": 2000,
+ "failed": 0,
+ "harness_errors": 0,
+ "cuts": 10840,
+ "killed": 1837,
+ "torn": 288,
+ "confirmed": 173200,
+ "in_flight": 3018,
+ "names_pending": 18933,
+ "names_lost": 11315,
+ "with_several_writers": 1179,
+ "real_threads": true
+}
