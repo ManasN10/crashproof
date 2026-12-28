@@ -1,0 +1,9 @@
+{
+ "first_seed": 1,
+ "cycles_wanted": 500,
+ "cycles_done": 500,
+ "failed": 0,
+ "harness_errors": 0,
+ "confirmed": 158442,
+ "in_flight": 1808
+}
