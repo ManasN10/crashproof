@@ -12,7 +12,7 @@ command is run again.
 - [x] M4: `make vm-torture N=500`, then `make vm-mutant-1`, `-2`, `-4` and `-6`
 - [x] M5: three rounds of `scripts/fuzz.sh 1200`, then `make bench` on a quiet machine
 - [x] 2,000 cycles with real threads (`driver.py run --free --name free`)
-- [ ] M6: README numbers, `make release-check`, merge
+- [x] M6: README numbers, `make release-check`, merge
 - [ ] Tag `v1.0.0` after the owner's review
 
 | Milestone | Estimate | Actual (UTC) |
