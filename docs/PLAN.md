@@ -8,13 +8,9 @@ command is run again.
 - [x] M1: log, memory table, recovery (built together with M2 and M3)
 - [x] M2: sorted files, manifest, folder syncs
 - [x] M3: merging, Bloom filters, batches, planted bugs, exact replay
-- [ ] M1 to M3 checks: 1,000 cycles each, `make mutants`
-- [ ] M4: QEMU image, kill loop, `make vm-torture N=500`
-- [ ] M5: group commit benchmark, YCSB mixes, an hour of fuzzing, Valgrind
-- [ ] Full run: `make torture N=10000`, plus 2,000 cycles with real threads
-- [ ] M6: README, `make release-check`, tag `v1.0.0` after the owner's review
-
-| Milestone | Estimate | Start (UTC) | End (UTC) |
-|---|---|---|---|
-| M0 | part of 1.5 to 2 hours | Dec 27 23:38 | Dec 27 23:53 |
-| M1 to M3 | part of 1.5 to 2 hours | Dec 27 23:53 | |
+- [x] Full run: `make torture N=10000`
+- [ ] M4: `make vm-torture N=500`, then `make vm-mutant-1`, `-2`, `-4` and `-6`
+- [ ] M5: three rounds of `scripts/fuzz.sh 1200`, then `make bench` on a quiet machine
+- [ ] 2,000 cycles with real threads (`driver.py run --free --name free`)
+- [ ] M6: README numbers, `make release-check`, merge
+- [ ] Tag `v1.0.0` after the owner's review

@@ -1,0 +1,17 @@
+{
+ "name": "torture-10000",
+ "first_seed": 966349323476,
+ "cycles_wanted": 10000,
+ "cycles_done": 10000,
+ "failed": 0,
+ "harness_errors": 0,
+ "cuts": 54995,
+ "killed": 10647,
+ "torn": 1252,
+ "confirmed": 862952,
+ "in_flight": 19582,
+ "names_pending": 97152,
+ "names_lost": 58633,
+ "with_several_writers": 6113,
+ "real_threads": false
+}
